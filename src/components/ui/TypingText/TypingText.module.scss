@@ -1,0 +1,25 @@
+.typing {
+  min-height: 1.3em;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+}
+
+.typing__word {
+  color: var(--color-accent);
+}
+
+.typing__caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

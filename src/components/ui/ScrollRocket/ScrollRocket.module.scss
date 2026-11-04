@@ -1,0 +1,139 @@
+// Largura a partir da qual sobra espaço na lateral para o foguete
+// sem encostar no conteúdo (container de 1240px + margens).
+$rail-breakpoint: 1320px;
+
+.rocket {
+  --progress: 0;
+  pointer-events: none;
+}
+
+// Telas menores: barra fina no topo
+.rocket__bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-violet), var(--color-accent));
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+
+  @media (min-width: $rail-breakpoint) {
+    display: none;
+  }
+}
+
+// Telas grandes: trilho vertical com o foguete
+.rocket__rail {
+  display: none;
+  position: fixed;
+  top: 25vh;
+  right: 28px;
+  z-index: 40;
+  width: 24px;
+  height: 50vh;
+
+  @media (min-width: $rail-breakpoint) {
+    display: block;
+  }
+}
+
+.rocket__track,
+.rocket__trail {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.rocket__track {
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(233, 236, 245, 0.18) 0 4px,
+    transparent 4px 10px
+  );
+}
+
+// Rastro que cresce de baixo para cima atrás do foguete
+.rocket__trail {
+  bottom: 0;
+  height: calc(var(--progress) * 100%);
+  background: linear-gradient(to top, rgba(34, 229, 216, 0), var(--color-accent));
+}
+
+// Planeta de destino no topo do trilho
+.rocket__planet {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c9b2ff, var(--color-violet) 70%);
+  box-shadow: 0 0 10px rgba(123, 63, 228, 0.6);
+  transform: translateX(-50%);
+  transition:
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+
+  .rocket[data-arrived="true"] & {
+    box-shadow:
+      0 0 0 4px rgba(34, 229, 216, 0.25),
+      0 0 22px var(--color-accent);
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+.rocket__ship {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--progress) * 100%);
+  transform: translate(-50%, 50%);
+  filter: drop-shadow(0 0 6px rgba(34, 229, 216, 0.35));
+}
+
+.rocket__body {
+  fill: #e9ecf5;
+}
+
+.rocket__fin {
+  fill: var(--color-violet);
+}
+
+.rocket__nozzle {
+  fill: #9aa1b2;
+}
+
+.rocket__window {
+  fill: var(--color-accent);
+  stroke: #0d0f17;
+  stroke-width: 1.2;
+}
+
+.rocket__flame {
+  fill: var(--color-accent);
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: flicker 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: scaleY(0.75);
+  }
+
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rocket__flame {
+    animation: none;
+  }
+}

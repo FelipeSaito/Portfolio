@@ -1,0 +1,122 @@
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+// Cada camada se desloca --depth px na direção oposta ao mouse.
+// A camada é um pouco maior que a tela para as bordas nunca aparecerem.
+.starfield__layer {
+  position: absolute;
+  inset: -40px;
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth, 0) * -1px),
+    calc(var(--py, 0) * var(--depth, 0) * -1px),
+    0
+  );
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.starfield__glow {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.starfield__glow--violet {
+  left: -200px;
+  top: -160px;
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle, rgba(123, 63, 228, 0.22), rgba(123, 63, 228, 0) 65%);
+}
+
+.starfield__glow--accent {
+  right: -160px;
+  top: 420px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(34, 229, 216, 0.09), rgba(34, 229, 216, 0) 65%);
+}
+
+.starfield__glow--bottom {
+  left: 20%;
+  top: 1740px;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(123, 63, 228, 0.1), rgba(123, 63, 228, 0) 65%);
+}
+
+.starfield__star {
+  position: absolute;
+  border-radius: 50%;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.starfield__shooting {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(143, 184, 255, 0), #8fb8ff);
+  opacity: 0;
+  animation: shoot linear infinite;
+}
+
+.starfield__shooting--one {
+  left: 78%;
+  top: 160px;
+  width: 160px;
+  animation-duration: 12s;
+  animation-delay: 2s;
+}
+
+.starfield__shooting--two {
+  left: 46%;
+  top: 560px;
+  width: 120px;
+  animation-duration: 16s;
+  animation-delay: 8s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) rotate(-28deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  60%,
+  100% {
+    transform: translateX(-420px) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield__layer {
+    transform: none;
+    transition: none;
+  }
+
+  .starfield__shooting {
+    display: none;
+  }
+}

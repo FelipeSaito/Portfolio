@@ -1,0 +1,231 @@
+// Botão que abre a paleta (fica no Header)
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px 0 14px;
+  border: 1px solid #3a3f4e;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 22, 32, 0.6);
+  color: var(--color-text-soft);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  @include focus-ring;
+}
+
+.trigger__label {
+  @include down(sm) {
+    display: none;
+  }
+}
+
+.trigger__kbd {
+  padding: 3px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+}
+
+// A paleta em si
+.palette {
+  width: min(640px, calc(100% - 32px));
+  max-height: min(560px, calc(100vh - 120px));
+  margin: 12vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(160, 120, 255, 0.4);
+  border-radius: var(--radius-lg);
+  background: #0d0f17;
+  color: var(--color-text);
+  box-shadow:
+    0 0 0 1px rgba(34, 229, 216, 0.08),
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(123, 63, 228, 0.18);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    animation: palette-in 0.18s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba(4, 5, 8, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.palette__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.palette__search-icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.palette__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.0625rem;
+  outline: none;
+
+  &::placeholder {
+    color: var(--color-text-subtle);
+  }
+}
+
+.palette__esc {
+  padding: 3px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+}
+
+.palette__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.palette__group + .palette__group {
+  margin-top: 6px;
+}
+
+.palette__group-title {
+  margin: 0;
+  padding: 10px 12px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
+}
+
+.palette__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--color-text-soft);
+  cursor: pointer;
+}
+
+.palette__option--active {
+  background: rgba(34, 229, 216, 0.1);
+  color: var(--color-text);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+
+  .palette__option-icon {
+    color: var(--color-accent);
+  }
+}
+
+.palette__option-icon {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.palette__option-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__option-hint {
+  color: var(--color-text-subtle);
+}
+
+.palette__empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--color-text-subtle);
+}
+
+.palette__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+
+  kbd {
+    padding: 1px 6px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  @include down(sm) {
+    display: none;
+  }
+}
+
+// Aviso de "E-mail copiado!"
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 50;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+  box-shadow: 0 0 24px var(--color-accent-glow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &:empty {
+    padding: 0;
+  }
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,86 @@
+.contact {
+  @include container;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+
+.contact__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 64px 48px;
+  border: 1px solid rgba(160, 120, 255, 0.45);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    120deg,
+    rgba(123, 63, 228, 0.35),
+    rgba(20, 22, 32, 0.9) 55%,
+    rgba(34, 229, 216, 0.14)
+  );
+
+  @include down(sm) {
+    padding: 40px 24px;
+  }
+}
+
+.contact__text {
+  flex: 1 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact__title {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.contact__accent {
+  color: var(--color-accent);
+}
+
+.contact__lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+.contact__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 52px;
+  padding-inline: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  box-shadow: 0 0 24px var(--color-accent-glow);
+
+  &:hover {
+    color: var(--color-accent-contrast);
+  }
+}
+
+.contact__resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+}

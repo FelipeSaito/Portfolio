@@ -1,0 +1,49 @@
+.testimonials {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: var(--section-gap);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.testimonials__card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 32px;
+}
+
+.testimonials__icon {
+  color: var(--color-accent);
+}
+
+.testimonials__quote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #d5d9e4;
+}
+
+.testimonials__author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonials__name {
+  font-weight: 700;
+}
+
+.testimonials__role {
+  font-size: 0.875rem;
+  color: var(--color-text-subtle);
+}

@@ -1,0 +1,68 @@
+.education {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 40px;
+  padding-bottom: var(--section-gap);
+}
+
+.education__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.education__card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+}
+
+.education__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.education__status {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.education__status--em-andamento {
+  background: rgba(34, 229, 216, 0.12);
+  color: var(--color-accent);
+}
+
+.education__status--concluido {
+  background: rgba(160, 120, 255, 0.16);
+  color: var(--color-violet-soft);
+}
+
+.education__period {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+}
+
+.education__course {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.education__institution {
+  font-weight: 600;
+  color: var(--color-text-soft);
+}
+
+.education__description {
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}

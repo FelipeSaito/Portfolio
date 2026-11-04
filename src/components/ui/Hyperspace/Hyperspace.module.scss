@@ -1,0 +1,73 @@
+.hyperspace {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: rgba(7, 8, 12, 0);
+  opacity: 0;
+  transition:
+    opacity 0.4s ease,
+    background 0.4s ease;
+}
+
+.hyperspace--active {
+  background: rgba(7, 8, 12, 0.85);
+  opacity: 1;
+  animation: hyperspace-fade 4.6s ease forwards;
+}
+
+.hyperspace__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hyperspace__message {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 61;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 12px 20px;
+  border: 1px solid rgba(160, 120, 255, 0.5);
+  border-radius: var(--radius-pill);
+  background: rgba(13, 15, 23, 0.92);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(123, 63, 228, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+
+  &:empty {
+    padding: 0;
+    border: 0;
+  }
+}
+
+.hyperspace__message--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+// Entra rápido e some suavemente no fim do salto
+@keyframes hyperspace-fade {
+  0% {
+    opacity: 0;
+  }
+
+  8%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
