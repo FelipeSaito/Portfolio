@@ -1,3 +1,4 @@
+import { ShortcutsDialog } from "@/components/ui/ShortcutsDialog/ShortcutsDialog";
 import { profile } from "@/data";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -17,6 +18,7 @@ export function Footer({ locale }: FooterProps) {
         <span>
           © {year} {profile.name}
         </span>
+        <ShortcutsDialog locale={locale} />
         <span className={styles.footer__tech}>{dict.footer.builtWith}</span>
       </div>
     </footer>

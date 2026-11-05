@@ -1,0 +1,160 @@
+// Tecla desenhada (usada no botão e na lista)
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  background: rgba(20, 22, 32, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+}
+
+// Botão no rodapé
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-subtle);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+
+  // Em telas estreitas (celular) o botão some
+  @media (max-width: 899px) {
+    display: none;
+  }
+}
+
+// Janela
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(160, 120, 255, 0.4);
+  border-radius: var(--radius-lg);
+  background: #0d0f17;
+  color: var(--color-text);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(123, 63, 228, 0.18);
+
+  &[open] {
+    animation: dialog-in 0.18s ease-out;
+  }
+
+  &::backdrop {
+    background: rgba(4, 5, 8, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(233, 236, 245, 0.06);
+    color: var(--color-text);
+  }
+
+  @include focus-ring;
+}
+
+.dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 14px 20px;
+}
+
+.dialog__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.dialog__keys {
+  display: flex;
+  gap: 4px;
+  width: 104px;
+  flex-shrink: 0;
+}
+
+.dialog__label {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.dialog__secret {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 20px 20px;
+  padding: 16px;
+  border: 1px dashed rgba(160, 120, 255, 0.45);
+  border-radius: var(--radius-md);
+  background: rgba(123, 63, 228, 0.08);
+}
+
+.dialog__secret-title {
+  @include eyebrow;
+}
+
+.dialog__secret-try {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-subtle);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

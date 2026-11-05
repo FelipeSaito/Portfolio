@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import profilePhoto from "@/assets/images/felipe.jpg";
 import { Icon } from "@/components/ui/Icon/Icon";
+import { ShortcutHint } from "@/components/ui/ShortcutHint/ShortcutHint";
 import { TypingText } from "@/components/ui/TypingText/TypingText";
 import { getSite, profile } from "@/data";
 import type { Locale } from "@/i18n/config";
@@ -40,6 +41,8 @@ export function Hero({ locale }: HeroProps) {
             <Icon name="arrow-right" size={28} strokeWidth={1.6} />
           </Link>
         </div>
+
+        <ShortcutHint locale={locale} />
       </div>
 
       <div className={styles.hero__visual}>

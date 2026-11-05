@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer/Footer";
 import { Header } from "@/components/layout/Header/Header";
 import { Hyperspace } from "@/components/ui/Hyperspace/Hyperspace";
 import { ScrollRocket } from "@/components/ui/ScrollRocket/ScrollRocket";
+import { SecretCodeCard } from "@/components/ui/SecretCodeCard/SecretCodeCard";
 import { Starfield } from "@/components/ui/Starfield/Starfield";
 import { htmlLang, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -36,6 +37,7 @@ export function SiteDocument({ locale, children }: SiteDocumentProps) {
           <Footer locale={locale} />
         </div>
         <ScrollRocket />
+        <SecretCodeCard locale={locale} />
         <Hyperspace locale={locale} />
       </body>
     </html>

@@ -1,0 +1,28 @@
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  color: var(--color-text-subtle);
+
+  // Em telas estreitas (celular) a dica some
+  @media (max-width: 899px) {
+    display: none;
+  }
+}
+
+.hint__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  background: rgba(20, 22, 32, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-soft);
+}
