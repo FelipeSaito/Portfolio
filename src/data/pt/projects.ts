@@ -125,62 +125,84 @@ export const projects: Project[] = [
     title: "Festeja Aki",
     platform: "web",
     status: "concluido",
-    context: "SaaS de reservas · Full stack",
+    context: "Projeto real · Full stack",
     summary:
-      "SaaS de reservas para salão de festas, com calendário de fins de semana, controle de status, painel admin protegido por JWT e envio automático para WhatsApp.",
-    stack: ["Next.js", "MongoDB", "JWT", "CSS Modules", "Vercel"],
+      "Sistema de reservas para um salão de festas real: o cliente escolhe a data no calendário, o pedido chega direto no WhatsApp e o administrador acompanha tudo em um painel protegido.",
+    stack: ["Next.js", "Firebase", "JWT", "CSS Modules", "Vercel"],
     image: {
       src: "/images/projetos/festeja-aki/capa.jpg",
       alt: "Página inicial do Festeja Aki: foto desfocada de uma mesa de festa com velas, o título \"Transforme momentos especiais em memórias inesquecíveis\" e o botão amarelo \"Reservar agora\".",
       width: 2512,
       height: 1183,
-      caption: "Página inicial com chamada para reserva.",
+      caption: "Página inicial: apresentação do salão e chamada direta para reservar.",
     },
     links: [
       {
         label: "Ver deploy",
-        href: "https://projeto-festeja-aki-z5di-gj6slkdxf-felipesaitos-projects.vercel.app/",
+        href: "https://projeto-festeja-aki.vercel.app/",
       },
       // { label: "GitHub", href: "https://github.com/..." },
     ],
-    notice:
-      "O banco de dados está offline no momento. O site abre normalmente, mas as reservas e o painel admin podem não funcionar.",
     sections: [
       {
-        id: "sobre",
-        title: "Sobre o projeto",
+        id: "contexto",
+        title: "Contexto",
         paragraphs: [
-          "O Festeja Aki é um sistema de reservas para salão de festas. O cliente escolhe uma data disponível no calendário e envia a reserva, que é acompanhada pelo administrador em um painel protegido.",
+          "O Festeja Aki é um sistema de reservas feito para um salão de festas real. A ideia era dar ao salão uma página própria, onde o cliente conhece o espaço e pede uma data, sem depender apenas de troca de mensagens.",
+          "Construí a aplicação completa: a página pública, o painel administrativo, a API e a integração com o banco de dados.",
+        ],
+      },
+      {
+        id: "problema",
+        title: "Problema",
+        paragraphs: [
+          "Um salão de festas precisa responder rápido a três perguntas: quais datas ainda estão livres, quais pedidos esperam confirmação e como falar com o cliente. Sem um sistema, essas informações podem ficar espalhadas entre conversas e anotações, o que aumenta o risco de confusão com datas.",
+        ],
+      },
+      {
+        id: "solucao",
+        title: "Solução",
+        paragraphs: [
+          "Uma aplicação em Next.js com duas frentes. Na página pública, o cliente vê o salão e escolhe uma data no calendário, que só mostra fins de semana. No painel administrativo, o dono acompanha os pedidos e atualiza o status de cada reserva.",
+          "Cada novo pedido é enviado automaticamente para o WhatsApp, para agilizar o contato com o cliente.",
         ],
       },
       {
         id: "funcionalidades",
         title: "Funcionalidades",
         items: [
+          "Página inicial com apresentação do salão e chamada direta para reservar.",
           "Calendário de reservas restrito a finais de semana.",
-          "Controle de status das reservas: Pendente, Confirmada e Cancelada.",
-          "Painel administrativo protegido por autenticação JWT.",
-          "Envio automático da reserva para o WhatsApp.",
+          "Envio automático de cada pedido para o WhatsApp.",
+          "Painel administrativo para acompanhar as reservas e mudar o status: Pendente, Confirmada ou Cancelada.",
+          "Acesso ao painel restrito ao administrador.",
         ],
       },
       {
-        id: "autenticacao",
-        title: "Autenticação",
+        id: "seguranca",
+        title: "Autenticação e segurança",
         paragraphs: [
-          "O acesso ao painel admin usa JWT com a role \"admin\", armazenado em um cookie httpOnly. Assim, o token não fica acessível ao JavaScript do navegador, o que reduz a exposição a ataques XSS.",
+          "O login do administrador gera um JWT com a role \"admin\", guardado em um cookie httpOnly. Como o JavaScript da página não consegue ler esse cookie, o token fica protegido contra ataques XSS. O painel só é liberado quando o token é válido e tem a permissão de administrador.",
         ],
       },
       {
         id: "arquitetura",
         title: "Arquitetura",
         paragraphs: [
-          "A aplicação usa o Pages Router do Next.js, com as rotas de API no mesmo projeto. Os dados ficam no MongoDB, e o deploy é feito na Vercel.",
+          "A aplicação usa o Pages Router do Next.js, com as rotas de API no mesmo projeto. Os dados ficam no Firebase, os estilos em CSS Modules e o deploy é feito na Vercel.",
         ],
         items: [
-          "pages/: páginas da aplicação e rotas de API (incluindo as de reservas).",
-          "models/: modelos de dados do MongoDB.",
+          "pages/: páginas da aplicação e rotas de API, incluindo as de reservas.",
+          "models/: modelos dos dados.",
           "lib/: conexão com o banco e utilitários de autenticação.",
-          "components/: componentes de interface reutilizáveis, estilizados com CSS Modules.",
+          "components/: componentes de interface reutilizáveis.",
+        ],
+      },
+      {
+        id: "aprendizados",
+        title: "Aprendizados",
+        paragraphs: [
+          "Neste projeto trabalhei com o ciclo completo de uma aplicação web: modelagem dos dados no Firebase, rotas de API no Next.js, autenticação com JWT e cookies httpOnly, integração com o WhatsApp e deploy na Vercel.",
         ],
       },
     ],

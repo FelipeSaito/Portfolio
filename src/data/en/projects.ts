@@ -121,61 +121,83 @@ export const projects: Project[] = [
     title: "Festeja Aki",
     platform: "web",
     status: "concluido",
-    context: "Booking SaaS · Full stack",
+    context: "Real-world project · Full stack",
     summary:
-      "Booking SaaS for a party venue, with a weekend-only calendar, status tracking, a JWT-protected admin panel and automatic forwarding to WhatsApp.",
-    stack: ["Next.js", "MongoDB", "JWT", "CSS Modules", "Vercel"],
+      "Booking system for a real party venue: customers pick a date on the calendar, the request goes straight to WhatsApp and the owner manages everything in a protected admin panel.",
+    stack: ["Next.js", "Firebase", "JWT", "CSS Modules", "Vercel"],
     image: {
       src: "/images/projetos/festeja-aki/capa.jpg",
       alt: "Festeja Aki home page: a blurred photo of a party table with candles, the headline \"Transforme momentos especiais em memórias inesquecíveis\" (Turn special moments into unforgettable memories) and a yellow \"Reservar agora\" (Book now) button.",
       width: 2512,
       height: 1183,
-      caption: "Home page with a call to book (the site itself is in Portuguese).",
+      caption: "Home page: the venue's presentation and a direct call to book (the site itself is in Portuguese).",
     },
     links: [
       {
         label: "Live site",
-        href: "https://projeto-festeja-aki-z5di-gj6slkdxf-felipesaitos-projects.vercel.app/",
+        href: "https://projeto-festeja-aki.vercel.app/",
       },
     ],
-    notice:
-      "The database is currently offline. The site loads normally, but bookings and the admin panel may not work.",
     sections: [
       {
-        id: "about",
-        title: "About the project",
+        id: "context",
+        title: "Context",
         paragraphs: [
-          "Festeja Aki is a booking system for a party venue. The customer picks an available date on the calendar and submits a booking request, which the administrator then manages in a protected panel.",
+          "Festeja Aki is a booking system built for a real party venue. The goal was to give the venue its own page, where customers can see the space and request a date, instead of relying only on back-and-forth messages.",
+          "I built the whole application: the public page, the admin panel, the API and the database integration.",
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem",
+        paragraphs: [
+          "A party venue needs quick answers to three questions: which dates are still available, which requests are waiting for confirmation and how to reach the customer. Without a system, this information can end up scattered across chats and notes, which increases the risk of mix-ups with dates.",
+        ],
+      },
+      {
+        id: "solution",
+        title: "Solution",
+        paragraphs: [
+          "A Next.js application with two sides. On the public page, customers see the venue and pick a date on a calendar that only shows weekends. In the admin panel, the owner follows the requests and updates the status of each booking.",
+          "Every new request is automatically forwarded to WhatsApp, to speed up contact with the customer.",
         ],
       },
       {
         id: "features",
         title: "Features",
         items: [
+          "Home page presenting the venue with a direct call to book.",
           "Booking calendar restricted to weekends.",
-          "Booking status control: Pending, Confirmed and Cancelled.",
-          "Admin panel protected by JWT authentication.",
-          "Automatic forwarding of each booking to WhatsApp.",
+          "Automatic forwarding of each request to WhatsApp.",
+          "Admin panel to follow bookings and change their status: Pending, Confirmed or Cancelled.",
+          "Admin-only access to the panel.",
         ],
       },
       {
-        id: "authentication",
-        title: "Authentication",
+        id: "security",
+        title: "Authentication and security",
         paragraphs: [
-          "Access to the admin panel uses a JWT with the \"admin\" role, stored in an httpOnly cookie. This keeps the token out of reach of the browser's JavaScript, reducing exposure to XSS attacks.",
+          "The admin login issues a JWT with the \"admin\" role, stored in an httpOnly cookie. Since the page's JavaScript can't read that cookie, the token is protected against XSS attacks. The panel only opens when the token is valid and carries admin permission.",
         ],
       },
       {
         id: "architecture",
         title: "Architecture",
         paragraphs: [
-          "The application uses the Next.js Pages Router, with the API routes in the same project. Data is stored in MongoDB, and the app is deployed on Vercel.",
+          "The application uses the Next.js Pages Router, with the API routes in the same project. Data is stored in Firebase, styles use CSS Modules and the app is deployed on Vercel.",
         ],
         items: [
-          "pages/: application pages and API routes (including the booking routes).",
-          "models/: MongoDB data models.",
+          "pages/: application pages and API routes, including the booking routes.",
+          "models/: data models.",
           "lib/: database connection and authentication utilities.",
-          "components/: reusable interface components, styled with CSS Modules.",
+          "components/: reusable interface components.",
+        ],
+      },
+      {
+        id: "learnings",
+        title: "Learnings",
+        paragraphs: [
+          "This project covered the full cycle of a web application: data modeling in Firebase, API routes in Next.js, authentication with JWT and httpOnly cookies, WhatsApp integration and deployment on Vercel.",
         ],
       },
     ],
